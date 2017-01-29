@@ -34,12 +34,12 @@ You’ll also need to include the following custom Activities (even though you w
 
 #### 2. Define a slot for your banner ad in your layout XML
 
-The Sabavision SDK provides a custom View subclass, SabavisionView, that handles requesting and loading ads.
+The Sabavision SDK provides a custom View subclass, SabaVision, that handles requesting and loading ads.
 
 Start by including this XML block to your Activity’s or Fragment’s layout. The expected dimensions for a banner ad are screen width and 50dp high; these should not be modified.
 
 ```xml
-<com.sabavision.mobileads.SabavisionView
+<com.sabavision.mobileads.SabaVision
     android:id="@+id/adview"
     android:layout_width="fill_parent"
     android:layout_height="50dp"
@@ -48,47 +48,47 @@ Start by including this XML block to your Activity’s or Fragment’s layout. T
 
 #### 3. Load an ad into the banner slot
 
-Next, in your Activity or Fragment code, declare an instance variable for your SabavisionView:
+Next, in your Activity or Fragment code, declare an instance variable for your SabaVision:
 
 ```java
-private SabavisionView moPubView;
+private SabaVision SabaVision;
 ```
 
 You should already have created an ad unit on Sabavision’s site and received an Ad Unit ID. You’ll use it now to identify that ad unit in your app and request ads from Sabavision that are relevant for your users.
 
-In your Activity’s `onCreate()` or your Fragment’s `onCreateView()` method, set your `SabavisionView`’s Ad Unit ID, then simply call `loadAd()` to fetch and display the ad:
+In your Activity’s `onCreate()` or your Fragment’s `onCreateView()` method, set your `SabaVision`’s Ad Unit ID, then simply call `loadAd()` to fetch and display the ad:
 
 ```java
 ...
-moPubView = (SabavisionView) findViewById(R.id.adview);
-moPubView.setAdUnitId("xxxxxxxxxxx"); // Enter your Ad Unit ID from www.sabavision.com
-moPubView.loadAd();
+SabaVision = (SabaVision) findViewById(R.id.adview);
+SabaVision.setAdUnitId("xxxxxxxxxxx"); // Enter your Ad Unit ID from www.sabavision.com
+SabaVision.loadAd();
 ...
 ```
-When the hosting Activity or Fragment is destroyed, be sure to also destroy the SabavisionView by calling:
+When the hosting Activity or Fragment is destroyed, be sure to also destroy the SabaVision by calling:
 ```java
-moPubView.destroy();
+SabaVision.destroy();
 ```
 
 ## Using the Listener Interface
 
-`SabavisionView` provides a listener interface, `BannerAdListener`, which you can use to stay informed about ad lifecycle events. `BannerAdListener` includes the following methods:
+`SabaVision` provides a listener interface, `BannerAdListener`, which you can use to stay informed about ad lifecycle events. `BannerAdListener` includes the following methods:
 
 ```java
 // Sent when the banner has successfully retrieved an ad.
-public void onBannerLoaded(SabavisionView banner);
+public void onBannerLoaded(SabaVision banner);
 
 // Sent when the banner has failed to retrieve an ad. You can use the SabavisionErrorCode value to diagnose the cause of failure.
-public void onBannerFailed(SabavisionView banner, SabavisionErrorCode errorCode);
+public void onBannerFailed(SabaVision banner, SabavisionErrorCode errorCode);
 
 // Sent when the user has tapped on the banner.
-public void onBannerClicked(SabavisionView banner);
+public void onBannerClicked(SabaVision banner);
 
 // Sent when the banner has just taken over the screen.
-public void onBannerExpanded(SabavisionView banner);
+public void onBannerExpanded(SabaVision banner);
 
 // Sent when an expanded banner has collapsed back to its original size.
-public void onBannerCollapsed(SabavisionView banner);
+public void onBannerCollapsed(SabaVision banner);
 ```
 
 To listen for events, you’ll need to implement the listener interface:
@@ -96,7 +96,7 @@ To listen for events, you’ll need to implement the listener interface:
 ```java
 public class ExampleActivity extends Activity implements BannerAdListener {
     @Override
-    public void onBannerLoaded(SabavisionView banner) {
+    public void onBannerLoaded(SabaVision banner) {
         Toast.makeText(getApplicationContext(), 
             "Banner successfully loaded.", Toast.LENGTH_SHORT).show();
     }
@@ -105,15 +105,15 @@ public class ExampleActivity extends Activity implements BannerAdListener {
 }
 ```
 
-and pass your Activity to the SabavisionView as it’s being created (see Step 3, above):
+and pass your Activity to the SabaVision as it’s being created (see Step 3, above):
 
 ```java
-moPubView.setBannerAdListener(this);
+SabaVision.setBannerAdListener(this);
 ```
 
 ## Refreshing Ads
 
-The `SabavisionView` will automatically refresh your ad unit at a time interval that you set using the Sabavision web interface. You can also programmatically toggle auto-refresh on a particular `SabavisionView` using the `setAutorefreshEnabled` method.
+The `SabaVision` will automatically refresh your ad unit at a time interval that you set using the Sabavision web interface. You can also programmatically toggle auto-refresh on a particular `SabaVision` using the `setAutorefreshEnabled` method.
 
 ## Note
 
