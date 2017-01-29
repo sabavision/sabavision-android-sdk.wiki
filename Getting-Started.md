@@ -38,7 +38,7 @@ The Sabavision SDK is available via:
 To add the Sabavision SDK as an `.aar` in your project, navigate to the Sabavision SDK in your terminal and run the following command `gradle sabavision-sdk:build`. This will build an AAR that bundles the sabavision-volley-1.1.0.jar.
 
 Copy the `.aar` to your library directory:
-`cp build/outputs/aar/sabavision-sdk-banner.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
+`cp build/outputs/aar/sabavision-sdk.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
 
 Open your project's `build.gradle` file and add the below lines:
 
@@ -53,7 +53,7 @@ repositories {
 // ...
 
 dependencies {
-  compile(name:'sabavision-sdk-banner', ext:'aar')
+  compile(name:'sabavision-sdk', ext:'aar')
   compile 'com.sabavision.volley:sabavision-volley:1.1.0:aar'
 }
 ```
