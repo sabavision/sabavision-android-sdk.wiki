@@ -14,7 +14,7 @@ The Sabavision SDK is available via:
 
     The Sabavision SDK is also distributed as zipped aar file that you can include in your application.
 
-    **[Sabavision Android SDK.zip](http://www.sabavision.com)**  
+    **[Sabavision Android SDK.zip](https://github.com/sabavision/sabavision-android-sdk/archive/master.zip)**  
     _Includes everything you need to serve Sabavision ads.
 
 3. **Cloned GitHub repository**
@@ -32,15 +32,13 @@ The Sabavision SDK is available via:
 - Sabavision Volley Library
 - **Recommended** Google Play Services 7.8.0
 
-We strongly recommend compiling your app against the Google Play Services Library in order to use the Android Advertising ID instead of the device ID, as required by Google. Failing to correctly use the Android Advertising ID may result in your submission to the Play Store being rejected.
-
 ## Gradle Integration
 
 ### Adding as Compiled .aar
 To add the Sabavision SDK as an `.aar` in your project, navigate to the Sabavision SDK in your terminal and run the following command `gradle sabavision-sdk:build`. This will build an AAR that bundles the sabavision-volley-1.1.0.jar.
 
 Copy the `.aar` to your library directory:
-`cp build/outputs/aar/sabavision-sdk.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
+`cp build/outputs/aar/sabavision-sdk-banner.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
 
 Open your project's `build.gradle` file and add the below lines:
 
@@ -55,16 +53,8 @@ repositories {
 // ...
 
 dependencies {
-  compile(name:'sabavision-sdk', ext:'aar')
+  compile(name:'sabavision-sdk-banner', ext:'aar')
   compile 'com.sabavision.volley:sabavision-volley:1.1.0:aar'
-}
-```
-
-Note: If adding third party network SDKs and adapters, if you receive a dex error, you may need to enable multidexing in your build.gradle file. Please see the Android documentation [here](https://developer.android.com/tools/building/multidex.html).
-
-```
-defaulConfig {
- multiDexEnable true
 }
 ```
 
@@ -99,10 +89,6 @@ Your AndroidManifest.xml will need to be updated in order to complete the SDK in
   <meta-data android:name="com.google.android.gms.version"
         android:value="@integer/google_play_services_version" />
 ```
-
-#### Important Notes
-1. **If you're compiling against APIs below 13, you should exclude `screenSize` from the manifest entries.**
-2. **Make sure the `com.sabavision.mobileads.MraidVideoPlayerActivity` is added to your manifest. Without it, video ads will not work correctly.** 
 
 ## Displaying Ads
 
