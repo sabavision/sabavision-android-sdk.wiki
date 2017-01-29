@@ -12,7 +12,7 @@ The Sabavision SDK is available via:
 
 1. **jCenter AAR (Recommended)**
     
-    [ ![Download](https://api.bintray.com/packages/sabavision/sabavision-android-sdk/sabavision-android-sdk/images/download.svg)](https://bintray.com/sabavision/sabavision-android-sdk/sabavision-android-sdk/_latestVersion)  
+    [Download](http://www.sabavision.com)  
     The Sabavision SDK is available as an AAR via jCenter. To add the sabavision-sdk dependency, open your project's `build.gradle` and update the `repositories` and `dependencies` blocks as follows:
     
     ```groovy

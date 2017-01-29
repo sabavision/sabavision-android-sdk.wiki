@@ -4,5 +4,5 @@
 ### Integrating the Sabavision SDK
   
   - [[Integrating Banner Ads|Banner Integration]]
-  - [[Integrating Interstital Ads|Interstital-Integration]]
+  - [[Integrating Interstitial Ads|Interstitial-Integration]]
   - [[Integrating Rewarded Video Ads|Rewarded-Video-Integration]]
