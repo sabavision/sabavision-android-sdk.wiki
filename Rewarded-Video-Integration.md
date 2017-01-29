@@ -34,7 +34,7 @@ public class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Sabavision.initializeRewardedVideo(this);
+        SabaVision.initializeRewardedVideo(this);
         // ...
     }
  }
@@ -44,16 +44,16 @@ Cache rewarded videos for a given adUnitId (often a placement within the app, e.
 
 ```java
 private void loadRewardedVideo(){    
-	Sabavision.loadRewardedVideo("YOUR_AD_UNIT_ID");   
+	SabaVision.loadRewardedVideo("YOUR_AD_UNIT_ID");   
 }
 ```
 
-Check if rewarded videos are available using `Sabavision.hasRewardedVideo(String adUnitId)` before offering to display them to the user. 
+Check if rewarded videos are available using `SabaVision.hasRewardedVideo(String adUnitId)` before offering to display them to the user. 
 
 Show the rewarded video when the user clicks to watch it. For example:
 ```java
 private void userClickedToWatchAd() {    
-	Sabavision.showRewardedVideo("YOUR_AD_UNIT_ID");   
+	SabaVision.showRewardedVideo("YOUR_AD_UNIT_ID");   
 }
 ```
 
@@ -73,52 +73,52 @@ public class MainActivity extends Activity {
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		Sabavision.initializeRewardedVideo(this);
-		Sabavision.onCreate(this);
+		SabaVision.initializeRewardedVideo(this);
+		SabaVision.onCreate(this);
 		// ...
 	}
     
     @Override
     public void onPause() {
         super.onPause():
-        Sabavision.onPause(this);
+        SabaVision.onPause(this);
     }
  
     @Override
     public void onResume() {
         super.onResume():
-        Sabavision.onResume(this);
+        SabaVision.onResume(this);
     }
  
     // The following methods are required for Chartboost rewarded video mediation
     @Override
     public void onStart() {
         super.onStart():
-        Sabavision.onStart(this);
+        SabaVision.onStart(this);
     }
  
     @Override
     public void onRestart() {
         super.onRestart():
-        Sabavision.onRestart(this);
+        SabaVision.onRestart(this);
     }
  
     @Override
     public void onStop() {
         super.onStop():
-        Sabavision.onStop(this);
+        SabaVision.onStop(this);
     }
  
     @Override
     public void onDestroy() {
         super.onDestroy():
-        Sabavision.onDestroy(this);
+        SabaVision.onDestroy(this);
     }
  
     @Override
     public void onBackPressed() {
         super.onBackPressed():
-        Sabavision.onBackPressed(this);
+        SabaVision.onBackPressed(this);
     }
 }
 
@@ -129,21 +129,21 @@ You can set a rewarded video listener to receive relevant callbacks.
 
 ```java
 public class MainActivity extends Activity {
-	private SabavisionRewardVideoListener rewardedVideoListener;
+	private SabaVisionRewardVideoListener rewardedVideoListener;
  
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Sabavision.initializeRewardedVideo(this);
-        Sabavision.onCreate(this);
+        SabaVision.initializeRewardedVideo(this);
+        SabaVision.onCreate(this);
  
-        rewardedVideoListener = new SabavisionRewardedVideoListener() {
+        rewardedVideoListener = new SabaVisionRewardedVideoListener() {
             @Override
             public void onRewardedVideoLoadSuccess(String adUnitId) {
-                // Called when the video for the given adUnitId has loaded. At this point you should be able to call Sabavision.showRewardedVideo(String) to show the video.
+                // Called when the video for the given adUnitId has loaded. At this point you should be able to call SabaVision.showRewardedVideo(String) to show the video.
             }
             @Override
-            public void onRewardedVideoLoadFailure(String adUnitId, SabavisionErrorCode errorCode) {
+            public void onRewardedVideoLoadFailure(String adUnitId, SabaVisionErrorCode errorCode) {
                 // Called when a video fails to load for the given adUnitId. The provided error code will provide more insight into the reason for the failure to load.
             }
  
@@ -153,7 +153,7 @@ public class MainActivity extends Activity {
             }
  
             @Override
-            public void onRewardedVideoPlaybackError(String adUnitId, SabavisionErrorCode errorCode) {
+            public void onRewardedVideoPlaybackError(String adUnitId, SabaVisionErrorCode errorCode) {
                 //  Called when there is an error during video playback.
             }
  
@@ -163,13 +163,13 @@ public class MainActivity extends Activity {
             }
  
             @Override
-            public void onRewardedVideoCompleted(Set<String> adUnitIds, SabavisionReward reward) {
+            public void onRewardedVideoCompleted(Set<String> adUnitIds, SabaVisionReward reward) {
                 // Called when a rewarded video is completed and the user should be rewarded.
                 // You can query the reward object with boolean isSuccessful(), String getLabel(), and int getAmount().
             }
         };
  
-        Sabavision.setRewardedVideoListener(rewardedVideoListener);
+        SabaVision.setRewardedVideoListener(rewardedVideoListener);
     }
 }
 ```
@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
-		Sabavision.initializeRewardedVideo(this,
+		SabaVision.initializeRewardedVideo(this,
  
         /* ChartboostMediationSettings */
         new ChartboostMediationSettings(“CB_CUSTOM_ID”),
@@ -200,7 +200,7 @@ public class MainActivity extends Activity {
             .withCancelDialogTitle(“Cancel?”)
             .build();
         );         
-        Sabavision.onCreate(this);
+        SabaVision.onCreate(this);
         // ...
     }
 }
