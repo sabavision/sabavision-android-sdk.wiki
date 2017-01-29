@@ -13,7 +13,7 @@ The Sabavision SDK is available via:
 1. **jCenter AAR (Recommended)**
     
     [ ![Download](https://api.bintray.com/packages/sabavision/sabavision-android-sdk/sabavision-android-sdk/images/download.svg)](https://bintray.com/sabavision/sabavision-android-sdk/sabavision-android-sdk/_latestVersion)  
-    The MoPub SDK is available as an AAR via jCenter. To add the sabavision-sdk dependency, open your project's `build.gradle` and update the `repositories` and `dependencies` blocks as follows:
+    The Sabavision SDK is available as an AAR via jCenter. To add the sabavision-sdk dependency, open your project's `build.gradle` and update the `repositories` and `dependencies` blocks as follows:
     
     ```groovy
     repositories {
@@ -77,14 +77,14 @@ The Sabavision SDK is available via:
 
 2. **Zipped Source**
 
-    The MoPub SDK is also distributed as zipped source code that you can include in your application.
+    The Sabavision SDK is also distributed as zipped source code that you can include in your application.
 
-    **[MoPub Android SDK.zip](http://bit.ly/YUdWhH)**  
-    _Includes everything you need to serve MoPub ads.  No third party ad networks are included._
+    **[Sabavision Android SDK.zip](http://bit.ly/YUdWhH)**  
+    _Includes everything you need to serve Sabavision ads.  No third party ad networks are included._
 
 3. **Cloned GitHub repository**
     
-    Alternatively, you can obtain the MoPub SDK source by cloning the git repository:
+    Alternatively, you can obtain the Sabavision SDK source by cloning the git repository:
     
     `git clone git://github.com/sabavision/sabavision-android-sdk.git`
 
@@ -94,7 +94,7 @@ The Sabavision SDK is available via:
 - android-support-v4.jar, r22 (**Updated in 3.7.0**)
 - android-support-annotations.jar, r22 (**Updated in 3.7.0**)
 - android-support-v7-recyclerview.jar, r22 (**Updated in 3.9.0**)
-- MoPub Volley Library (sabavision-volley-1.1.0.jar - available on JCenter) (**Updated in 3.6.0**)
+- Sabavision Volley Library (sabavision-volley-1.1.0.jar - available on JCenter) (**Updated in 3.6.0**)
 - **Recommended** Google Play Services 7.8.0
 
 We strongly recommend compiling your app against the Google Play Services Library in order to use the Android Advertising ID instead of the device ID, as required by Google. Failing to correctly use the Android Advertising ID may result in your submission to the Play Store being rejected.
@@ -102,20 +102,20 @@ We strongly recommend compiling your app against the Google Play Services Librar
 ## (Non-jCenter) Gradle Integration
 
 ### Adding as Source
-To include the MoPub SDK as source in your project, copy the SDK source into your project as a module. To do this on OS X and Linux, do the following:
+To include the Sabavision SDK as source in your project, copy the SDK source into your project as a module. To do this on OS X and Linux, do the following:
 
 ```
 $MY_PROJECT_DIR $ mkdir sabavision-sdk
 $MY_PROJECT_DIR $ cp -R $MOPUB_DIR/sabavision-android-sdk/sabavision-sdk sabavision-sdk
 ```
 
-Next, open your project's ```settings.gradle``` file and make sure the MoPub SDK is included as a module:
+Next, open your project's ```settings.gradle``` file and make sure the Sabavision SDK is included as a module:
 
 ```
 include ':app', ':sabavision-sdk'
 ```
 
-Open your project's ```build.gradle``` file and add jcenter as a repository and the MoPub SDK as a dependency:
+Open your project's ```build.gradle``` file and add jcenter as a repository and the Sabavision SDK as a dependency:
 
 ```groovy
 repositories {
@@ -130,7 +130,7 @@ compile project(':sabavision-sdk')
 }
 ```
 
-This is required in order to resolve the MoPub SDK's compile time dependency on ```com.sabavision.volley:sabavision-volley:1.1.0```.
+This is required in order to resolve the Sabavision SDK's compile time dependency on ```com.sabavision.volley:sabavision-volley:1.1.0```.
 
 ***SDK Modularization***
 
@@ -172,7 +172,7 @@ Open your project's ```build.gradle``` file and add jcenter as a repository and 
 
 
 ### Adding as Compiled .aar
-To add the MoPub SDK as an `.aar` in your project, navigate to the MoPub SDK in your terminal and run the following command `gradle sabavision-sdk:build`. This will build an AAR that bundles the sabavision-volley-1.1.0.jar.
+To add the Sabavision SDK as an `.aar` in your project, navigate to the Sabavision SDK in your terminal and run the following command `gradle sabavision-sdk:build`. This will build an AAR that bundles the sabavision-volley-1.1.0.jar.
 
 Copy the `.aar` to your library directory:
 `cp build/outputs/aar/sabavision-sdk.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
@@ -205,7 +205,7 @@ defaulConfig {
 
 ## Maven Integration
 
-The MoPub Android SDK comes with a full set of POM files. For depending on these files in Maven we recommend running
+The Sabavision Android SDK comes with a full set of POM files. For depending on these files in Maven we recommend running
 ```
 $ mvn clean install -DskipTests=true
 ``` 
@@ -225,7 +225,7 @@ ANDROID_HOME,  C:\<installation location>\android-sdk-windows
 ```
 to your environment variables.
 
-Once you’ve installed the MoPub SDK in your local maven repository you can depend on the project by adding this dependency declaration:
+Once you’ve installed the Sabavision SDK in your local maven repository you can depend on the project by adding this dependency declaration:
 ```
   <dependency>
     <groupId>com.sabavision.mobileads</groupId>
@@ -257,9 +257,9 @@ Your AndroidManifest.xml will need to be updated in order to complete the SDK in
   Declare the following activities in your `<application>`:
 
   ```xml
-  <activity android:name="com.sabavision.mobileads.MoPubActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
+  <activity android:name="com.sabavision.mobileads.SabavisionActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
   <activity android:name="com.sabavision.mobileads.MraidActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
-  <activity android:name="com.sabavision.common.MoPubBrowser" android:configChanges="keyboardHidden|orientation|screenSize"/>
+  <activity android:name="com.sabavision.common.SabavisionBrowser" android:configChanges="keyboardHidden|orientation|screenSize"/>
   <activity android:name="com.sabavision.mobileads.MraidVideoPlayerActivity" android:configChanges="keyboardHidden|orientation|screenSize"/>
   ```
 
