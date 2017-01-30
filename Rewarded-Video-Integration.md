@@ -4,13 +4,6 @@
 ##Overview
 Rewarded video ads are a great way to offer users an incentive to stay engaged in your app, while earning more ad revenue. The reward generally comes in the form of in-game currency (gold, coins, power-ups) and is distributed to the user after a successful video completion.  
 
-Sabavision’s mediation solution officially supports rewarded videos from popular ad networks like AdColony, Unity Ads, Vungle, Chartboost and Tapjoy. We give you the flexibility to work with these popular ad networks without any extra integration with network SDKs. We recommend placing rewarded video ads where your users are already engaging with in-app purchases or in locations where users may be seeking an in-app reward, such as the end of a game or at currency redemption points. Once your users have finished watching the video ad, you can designate the reward they will receive. 
-
-##Getting Started
-* Before integrating rewarded video ads in your app, you’ll need to go through the steps in our [Getting Started Guide](https://github.com/sabavision/sabavision-android-sdk/wiki/Getting-Started), create an account on Sabavision and integrate the SDK into your project.
-* Add a rewarded video ad unit to your app in the Sabavision dashboard. 
-* Make sure you have added the ad network SDKs you wish to use to your app. 
-* Set up your networks as custom native networks in the Sabavision dashboard by following the instructions [here](http://www.sabavision.com/resources/docs/sabavision-ui-account-setup/ad-network-set-up/).
 
 ##Basic Integration
 ####1. Include the custom event class and JAR for the mediated networks. 

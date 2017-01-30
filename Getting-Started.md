@@ -6,6 +6,12 @@ Here are the basic integration steps:
 2. Add our SDK (and dependencies) to your project.
 3. Create ad units in your app.
 
+##Getting Started
+* Before integrating rewarded video ads in your app, you’ll need create an account on Sabavision and integrate the SDK into your project [Getting Started Guide](http://click.sabavision.com/login), .
+* Add a rewarded video ad unit to your app in the Sabavision dashboard. 
+* Make sure you have added the ad network SDKs you wish to use to your app. 
+
+
 ## Download the Sabavision Android SDK
 
 The Sabavision SDK is available via:
@@ -39,6 +45,7 @@ To add the Sabavision SDK as an `.aar` in your project, navigate to the Sabavisi
 
 Copy the `.aar` to your library directory:
 `cp build/outputs/aar/sabavision-sdk.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
+`cp build/outputs/aar/sabavision-volley.aar $MY_LIB_DIR` where `$MY_LIB_DIR` is your default library directory.
 
 Open your project's `build.gradle` file and add the below lines:
 
@@ -54,7 +61,7 @@ repositories {
 
 dependencies {
   compile(name:'sabavision-sdk', ext:'aar')
-  compile 'com.sabavision.volley:sabavision-volley:1.1.0:aar'
+  compile(name:'sabavision-volley', ext:'aar')
 }
 ```
 
